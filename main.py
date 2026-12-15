@@ -4,7 +4,7 @@
 import os
 from pathlib import Path
 
-TEXT = "Quick fix shipped! I fixed the date bug so well the app still thinks it's Tuesday, so by its calendar this three-day rewrite was same-day delivery."
+TEXT = "Quick fix shipped! I fixed the date bug so thoroughly the app still thinks it's Tuesday, so by its calendar this three-day rewrite counts as same-day delivery."
 
 def validate(text: str) -> None:
     """Enforce the competition format: one line, 1-280 characters."""
