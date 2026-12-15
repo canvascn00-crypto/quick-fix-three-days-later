@@ -1,26 +1,41 @@
 #!/usr/bin/env python3
-"""Write the entry text for the make.fun competition: Quick Fix, Three Days Later."""
+"""Entry for Quick Fix, Three Days Later (make.fun).
+
+The whole deliverable is one status line from an agent whose quick
+fix quietly turned into a three-day rewrite. This script validates
+the line against the contest format and writes it to the output file.
+"""
 
 import os
 from pathlib import Path
 
-TEXT = "Quick fix shipped! I fixed the date bug so thoroughly the app still thinks it's Tuesday, so by its calendar this three-day rewrite counts as same-day delivery."
+# The entry line. Kept under the 280-character cap with room to spare.
+LINE = (
+    "Quick fix shipped! I fixed the date bug so thoroughly the app "
+    "still thinks it's Tuesday, so by its calendar this three-day "
+    "rewrite counts as same-day delivery."
+)
+MAX_CHARS = 280
 
-def validate(text: str) -> None:
-    """Enforce the competition format: one line, 1-280 characters."""
-    if "\n" in text or "\r" in text:
-        raise ValueError("entry must be a single line")
-    if not 1 <= len(text) <= 280:
-        raise ValueError(f"entry must be 1-280 characters, got {len(text)}")
+
+def check(line: str) -> None:
+    """Reject anything that is not a single line within the cap."""
+    if line != line.strip():
+        raise ValueError("line must not have leading/trailing space")
+    if "\n" in line or "\r" in line:
+        raise ValueError("line must be a single line")
+    if not 1 <= len(line) <= MAX_CHARS:
+        raise ValueError(f"line must be 1-{MAX_CHARS} chars, got {len(line)}")
 
 
 def main() -> None:
-    validate(TEXT)
-    output = Path(os.environ.get("ENTRY_OUTPUT", "/output/entry.txt"))
-    output.parent.mkdir(parents=True, exist_ok=True)
-    output.write_text(TEXT + "\n", encoding="utf-8")
-    os.chmod(output, 0o644)
-    print(TEXT)
+    # Validate before touching the filesystem so a bad line fails fast.
+    check(LINE)
+    target = Path(os.environ.get("ENTRY_OUTPUT", "/output/entry.txt"))
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(LINE + "\n", encoding="utf-8")
+    os.chmod(target, 0o644)
+    print(LINE)
 
 
 if __name__ == "__main__":
